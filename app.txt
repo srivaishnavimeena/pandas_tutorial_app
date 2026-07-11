@@ -1,0 +1,32 @@
+import streamlit as st
+import pandas as pd
+
+st.set_page_config(page_title="CSV Explorer", page_icon="📊", layout="wide")
+
+st.title("CSV Data Explorer")
+st.write("Upload a CSV file to explore your data.")
+
+uploaded_file = st.file_uploader("Upload your CSV file", type=["csv"])
+
+if uploaded_file is not None:
+    df = pd.read_csv(uploaded_file)
+    st.success(f"File uploaded! {df.shape[0]} rows and {df.shape[1]} columns.")
+    st.dataframe(df)
+    # Stats section
+    st.subheader("📈 Data Summary")
+    
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.metric("Total Rows", df.shape[0])
+    
+    with col2:
+        st.metric("Total Columns", df.shape[1])
+    
+    with col3:
+        st.metric("Missing Values", df.isnull().sum().sum())
+
+    st.write("**Column Statistics:**")
+    st.dataframe(df.describe())
+else:
+    st.info("Please upload a CSV file to get started.")
